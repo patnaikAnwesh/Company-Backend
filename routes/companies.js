@@ -31,6 +31,26 @@ router.get('/', async (req, res) => {
   }
 });
 
+// Get distinct industries
+router.get('/industries', async (req, res) => {
+  try {
+    const industries = await Company.distinct('industry');
+    res.json(industries);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Get distinct locations
+router.get('/locations', async (req, res) => {
+  try {
+    const locations = await Company.distinct('location');
+    res.json(locations);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Get company by ID
 router.get('/:id', async (req, res) => {
   try {
